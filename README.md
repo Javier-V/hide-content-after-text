@@ -1,52 +1,67 @@
 # Hide Content After Text
 
-Userscript para Tampermonkey que elimina todo el contenido situado después de
-una cadena configurable en uno o varios dominios.
+A Tampermonkey userscript that removes everything after configurable text on
+one or more domains.
 
-## Funcionalidad
+## Features
 
-- Permite configurar varios dominios separados por `;`.
-- Permite configurar varias cadenas de texto separadas por `;`.
-- Si aparecen varias cadenas, utiliza la que esté situada primero en la página.
-- No distingue entre mayúsculas y minúsculas.
-- Detecta cadenas repartidas entre varias etiquetas HTML consecutivas.
-- Vuelve a aplicar el recorte cuando una web añade contenido dinámicamente.
-- Conserva la configuración anterior de las versiones previas del script.
+- Configure multiple domains separated by `;`.
+- Configure multiple cutoff texts separated by `;`.
+- When several cutoff texts are present, use the earliest one on the page.
+- Match text without case sensitivity.
+- Detect text split across consecutive HTML elements.
+- Reapply the cutoff when a website loads content dynamically.
+- Read settings saved by previous versions of the script.
 
-## Instalación
+## Installation
 
-1. Instala Tampermonkey en tu navegador.
-2. Abre el archivo [`hide-after-text.user.js`](hide-after-text.user.js).
-3. Copia su contenido en un nuevo userscript de Tampermonkey y guárdalo.
-4. Desde el menú de Tampermonkey, selecciona **Configurar dominios y cadenas
-   finales**.
+1. Install Tampermonkey in your browser.
+2. Open [`hide-after-text.user.js`](hide-after-text.user.js).
+3. Copy its contents into a new Tampermonkey userscript and save it.
+4. Open the Tampermonkey menu and select **Configure domains and cutoff
+   texts**.
 
-Ejemplo de dominios:
-
-```text
-marca.com; as.com; elmundo.es
-```
-
-Ejemplo de cadenas:
+Domains example:
 
 ```text
-Fin del artículo; Última actualización; Publicidad
+example.com; news.example.org
 ```
 
-## Privacidad y permisos
+Cutoff texts example:
 
-El script declara `@match` para páginas HTTP y HTTPS porque Tampermonkey no
-permite generar esos permisos dinámicamente a partir de la configuración. Antes
-de inspeccionar o modificar el contenido, comprueba que el dominio actual esté
-entre los configurados.
+```text
+Related articles; Recommended for you; Comments
+```
 
-Los dominios y las cadenas se guardan localmente mediante el almacenamiento de
-Tampermonkey. El script no contiene telemetría, peticiones de red ni envío de
-datos a terceros.
+## Practical example: distraction-free reading
 
-## Limitaciones
+A news or blog page may place related stories, recommendations, comments, and a
+large footer after the article. Configure its domain and use section headings
+such as `Related articles`, `Recommended for you`, and `Comments` as cutoff
+texts.
 
-- Actúa sobre la primera cadena encontrada en el orden del documento.
-- Elimina nodos del DOM; recargar la página restaura el contenido original.
-- No inspecciona contenido dentro de `iframe` ni Shadow DOM.
-- No busca dentro de `script`, `style`, `noscript`, `template` o `textarea`.
+When you open an article, the userscript keeps the article and the first matching
+heading, then removes everything after that heading. If a page contains
+`Comments` before `Related articles`, `Comments` becomes the cutoff because it
+appears first in the document.
+
+This is useful for creating a cleaner reading view without maintaining fragile
+CSS selectors for every website layout.
+
+## Privacy and permissions
+
+The script declares `@match` for HTTP and HTTPS pages because Tampermonkey cannot
+generate these permissions dynamically from saved settings. Before inspecting
+or modifying page content, the script checks that the current domain matches one
+of the configured domains.
+
+Domains and cutoff texts are stored locally using Tampermonkey storage. The
+script has no telemetry, network requests, or third-party data transmission.
+
+## Limitations
+
+- It acts on the earliest configured text found in document order.
+- It removes DOM nodes; reloading the page restores the original content.
+- It does not inspect content inside iframes or Shadow DOM.
+- It does not search inside `script`, `style`, `noscript`, `template`, or
+  `textarea` elements.

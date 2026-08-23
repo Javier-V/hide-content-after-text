@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Hide Content After Text
 // @namespace    local.hide-after-text
-// @version      2.3.0
+// @version      2.3.1
 // @description  Removes everything after any configured text on chosen domains.
 // @match        http://*/*
 // @match        https://*/*
@@ -68,13 +68,13 @@
   function configure() {
     const current = loadConfig();
     const domainsInput = prompt(
-      'Dominios separados por ; (por ejemplo, marca.com; as.com):',
+      'Domains separated by ; (for example, example.com; news.example.org):',
       current.domains.join('; ') || normalizeDomain(location.hostname),
     );
     if (domainsInput === null) return;
 
     const textsInput = prompt(
-      'Cadenas a detectar separadas por ; (por ejemplo, Fin; Última noticia):',
+      'Cutoff texts separated by ; (for example, Related articles; Comments):',
       current.texts.join('; '),
     );
     if (textsInput === null) return;
@@ -85,12 +85,12 @@
     };
 
     if (!next.domains.length || !next.texts.length) {
-      alert('Debe haber al menos un dominio y una cadena de texto.');
+      alert('Enter at least one domain and one cutoff text.');
       return;
     }
 
     GM_setValue(CONFIG_KEY, next);
-    alert('Configuración guardada. La página se recargará para aplicarla.');
+    alert('Configuration saved. The page will reload to apply it.');
     location.reload();
   }
 
@@ -165,7 +165,7 @@
     return true;
   }
 
-  GM_registerMenuCommand('Configurar dominios y cadenas finales', configure);
+  GM_registerMenuCommand('Configure domains and cutoff texts', configure);
 
   const config = loadConfig();
   if (!config.texts.length || !domainMatches(location.hostname, config.domains)) return;
